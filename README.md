@@ -29,3 +29,12 @@ Inspect each script for its inputs and dependencies before running it. The repos
 ## Scope
 
 Academic practice implementations; not a production AI library.
+
+## Additional AI search exercises
+
+- `weighted_search.dijkstra(graph, start, goal)` returns cost and path for nonnegative weighted edges.
+- `grid_astar.astar(grid, start, goal)` returns a shortest four-connected path on a binary obstacle grid.
+- `topological_search.topological_order(graph)` orders dependencies or raises on cycles.
+- `graph_coloring.color_graph(graph, colors)` uses backtracking and minimum remaining values.
+
+Run `python -m unittest test_search_extensions -v`. These standalone exercises do not modify the original lab scripts.
