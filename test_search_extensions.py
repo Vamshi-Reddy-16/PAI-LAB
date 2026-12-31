@@ -10,6 +10,12 @@ class SearchTests(unittest.TestCase):
         self.assertIsNone(dijkstra({}, "a", "b"))
         with self.assertRaises(ValueError):
             dijkstra({"a":[("b",-1)]}, "a","b")
+    def test_dijkstra_iterators_and_invalid_weights(self):
+        graph = {"a": iter([("b", 4), ("c", 1)]), "c": iter([("b", 1)])}
+        self.assertEqual(dijkstra(graph, "a", "b"), (2, ["a", "c", "b"]))
+        for weight in (float("nan"), float("inf"), "1"):
+            with self.assertRaises(ValueError):
+                dijkstra({"a": [("b", weight)]}, "a", "b")
     def test_astar(self):
         grid = [[0,1,0],[0,0,0]]
         self.assertEqual(len(astar(grid,(0,0),(0,2))),5)

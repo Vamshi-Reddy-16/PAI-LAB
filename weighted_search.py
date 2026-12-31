@@ -4,9 +4,14 @@ from itertools import count
 from math import isfinite
 
 def dijkstra(graph, start, goal):
+    graph = {node: tuple(edges) for node, edges in graph.items()}
     for edges in graph.values():
         for _, weight in edges:
-            if not isfinite(weight) or weight < 0:
+            try:
+                valid = isfinite(weight) and weight >= 0
+            except (TypeError, OverflowError):
+                valid = False
+            if not valid:
                 raise ValueError("Edge weights must be finite and nonnegative")
     sequence = count()
     queue = [(0, next(sequence), start)]
