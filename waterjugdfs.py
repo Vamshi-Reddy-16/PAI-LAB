@@ -36,8 +36,14 @@ class Node:
 
 
 def dfs(start_state, goal_state, capacities):
+    if any(len(state) != 2 or any(type(v) is not int or v < 0 for v in state)
+           for state in (start_state, goal_state, capacities)):
+        raise ValueError("States and capacities must be nonnegative integer pairs")
+    start_state, goal_state, capacities = map(tuple, (start_state, goal_state, capacities))
+    if any(v > limit for state in (start_state, goal_state) for v, limit in zip(state, capacities)):
+        raise ValueError("Jug state exceeds capacity")
     start_node = Node(start_state, None)
-    visited = set()
+    visited = {start_state}
     stack = [start_node]
 
     while stack:
@@ -51,22 +57,22 @@ def dfs(start_state, goal_state, capacities):
             path.reverse()
             return path
 
-        if node.state not in visited:
-            visited.add(node.state)
-            for child in node.get_child_nodes(capacities):
+        for child in node.get_child_nodes(capacities):
+            if child.state not in visited:
+                visited.add(child.state)
                 stack.append(child)
 
     return None
 
 
-# Driver code
-start_state = (0, 0)
+if __name__ == "__main__":
+    start_state = (0, 0)
 
-a, b = map(int, input("Enter the capacities of jugs: ").split())
-c, d = map(int, input("Enter the goal state: ").split())
+    a, b = map(int, input("Enter the capacities of jugs: ").split())
+    c, d = map(int, input("Enter the goal state: ").split())
 
-goal_state = (c, d)
-capacities = (a, b)
+    goal_state = (c, d)
+    capacities = (a, b)
 
-path = dfs(start_state, goal_state, capacities)
-print("Solution Path:", path)
+    path = dfs(start_state, goal_state, capacities)
+    print("Solution Path:", path)
