@@ -38,3 +38,7 @@ Academic practice implementations; not a production AI library.
 - `graph_coloring.color_graph(graph, colors)` uses backtracking and minimum remaining values.
 
 Run `python -m unittest test_search_extensions -v`. These standalone exercises do not modify the original lab scripts.
+
+## Verification
+
+Run `python -m unittest discover -v` for BFS, DFS, Dijkstra, A*, coloring and topological-order regressions. The BFS implementation applies the GCD reachability test before traversing states; these exercises remain educational rather than a production search engine.
