@@ -21,6 +21,16 @@ class WaterJugTests(unittest.TestCase):
     def test_zero_target(self):
         self.assertEqual(shortest_path(0, 0, 0), [(0, 0)])
 
+    def test_large_impossible_inputs(self):
+        self.assertIsNone(shortest_path(10**8, 10**8 - 2, 1))
+        self.assertIsNone(shortest_path(0, 0, 1))
+        self.assertEqual(shortest_path(0, 7, 7), [(0, 0), (0, 7)])
+
+    def test_noninteger_input(self):
+        for args in [(4.0, 3, 2), (True, 3, 2), (4, 3, "2")]:
+            with self.assertRaises(ValueError):
+                shortest_path(*args)
+
     def test_negative_input(self):
         for args in [(-1, 3, 2), (4, -1, 2), (4, 3, -1)]:
             with self.subTest(args=args), self.assertRaises(ValueError):

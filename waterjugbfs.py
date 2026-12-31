@@ -1,11 +1,17 @@
 from collections import deque
+from math import gcd
 
 
 def shortest_path(jug1, jug2, target):
     """Return a shortest sequence of valid jug states, or None if unreachable."""
-    if min(jug1, jug2, target) < 0:
-        raise ValueError("Capacities and target must be non-negative")
+    if any(type(v) is not int or v < 0 for v in (jug1, jug2, target)):
+        raise ValueError("Capacities and target must be non-negative integers")
     start = (0, 0)
+    if target == 0:
+        return [start]
+    divisor = gcd(jug1, jug2)
+    if target > max(jug1, jug2) or divisor == 0 or target % divisor:
+        return None
     queue = deque([start])
     parent = {start: None}
 
