@@ -6,6 +6,11 @@ def astar(grid, start, goal):
         raise ValueError("Grid must be rectangular and nonempty")
     if any(cell not in (0, 1) for row in grid for cell in row):
         raise ValueError("Grid must contain only 0 and 1")
+    def coordinate(point):
+        if not isinstance(point, (list, tuple)) or len(point) != 2 or any(type(v) is not int for v in point):
+            raise ValueError("Coordinates must be integer row/column pairs")
+        return tuple(point)
+    start, goal = coordinate(start), coordinate(goal)
     def free(point):
         r, c = point
         return 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] == 0

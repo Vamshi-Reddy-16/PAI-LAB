@@ -20,6 +20,12 @@ class SearchTests(unittest.TestCase):
         grid = [[0,1,0],[0,0,0]]
         self.assertEqual(len(astar(grid,(0,0),(0,2))),5)
         self.assertIsNone(astar([[0,1,0]],(0,0),(0,2)))
+    def test_astar_coordinate_contract(self):
+        self.assertEqual(astar([[0, 0]], [0, 0], [0, 1]), [(0, 0), (0, 1)])
+        self.assertIsNone(astar([[0]], (0, 0), (1, 0)))
+        for malformed in ((0.0, 0), (0,), "00"):
+            with self.assertRaises(ValueError):
+                astar([[0]], malformed, (0, 0))
     def test_topological(self):
         self.assertEqual(topological_order({"a":["b"],"b":["c"]}),["a","b","c"])
         with self.assertRaises(ValueError):
